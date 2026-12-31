@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRION QUIZ | مسار العلوم</title>
+<style>
+:root{--navy:#171b3b;--purple:#6c55c8;--bg:#f4f5fb}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#20233f}
+header{background:var(--navy);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:25px}header small{color:#c8c6e8}.wrap{max-width:1050px;margin:28px auto;padding:0 16px}
+.hero{background:linear-gradient(120deg,#252957,#6853bd);color:white;border-radius:22px;padding:30px;margin-bottom:20px}
+.hero h2{font-size:28px;margin:0 0 8px}.hero p{margin:0;color:#e2e0ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:white;border-radius:18px;padding:22px;box-shadow:0 5px 20px #20234a10}
+.card h3{margin-top:0}.muted{color:#777b98;font-size:14px}
+input,button,select{font:inherit;border-radius:10px;padding:12px;border:1px solid #d9daea;width:100%;margin:6px 0}
+button{background:var(--purple);color:white;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#eae8f8;color:#40377e}button:disabled{opacity:.5;cursor:not-allowed}
+.status{padding:12px;border-radius:10px;background:#f0effa;margin-top:10px;white-space:pre-wrap}
+footer{text-align:center;color:#8588a2;padding:30px}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px;border-bottom:1px solid #eee}
+</style></head>
+<body>
+<header><div><h1>TRION QUIZ</h1><small>منصة التحديات العلمية | مسار العلوم</small></div><strong>TRION • تريون</strong></header>
+<main class="wrap">
+<section class="hero"><h2>التحدي يبدأ من هنا</h2><p>منصة المسابقات العلمية الجماعية لمعسكر تريون.</p></section>
+<div class="grid">
+<section class="card"><h3>دخول قائد الفريق</h3><p class="muted">اختر رقم فريقك، ثم أدخل رمز المجموعة.</p>
+<label for="teamNumber">رقم الفريق</label><select id="teamNumber"><option value="">اختر رقم الفريق</option></select>
+<label for="teamCode">رمز المجموعة</label><input id="teamCode" placeholder="TRION-A أو TRION-B" autocomplete="off">
+<button id="teamBtn" onclick="teamLogin()">دخول الفريق</button><div id="teamStatus" class="status">بانتظار بيانات الدخول.</div></section>
+<section class="card"><h3>شاشة العرض</h3><p class="muted">اعرض السؤال الحالي ولوحة ترتيب الفرق على الشاشة الرئيسية.</p><button class="secondary" onclick="document.getElementById('display').scrollIntoView({behavior:'smooth'})">فتح لوحة العرض</button></section>
+<section class="card"><h3>إعداد الاتصال</h3><p class="muted">أدخل رابط مشروع Supabase والمفتاح العام Publishable.</p>
+<input id="supabaseUrl" placeholder="Supabase Project URL"><input id="supabaseKey" placeholder="Publishable key (sb_publishable_...)">
+<button onclick="saveConfig()">حفظ إعدادات الاتصال على هذا الجهاز</button><div id="configStatus" class="status">لم يتم إعداد الاتصال.</div></section>
+</div>
+<section class="card" id="display" style="margin-top:18px"><h3>لوحة العرض والترتيب</h3><p class="muted">تظهر بيانات المسابقة بعد استكمال ربط قاعدة البيانات ولوحة الإدارة.</p>
+<table><thead><tr><th>الترتيب</th><th>الفريق</th><th>النقاط</th></tr></thead><tbody><tr><td colspan="3" class="muted">لا توجد نتائج للعرض حالياً.</td></tr></tbody></table></section>
+</main><footer>© Masar Science — TRION QUIZ</footer>
+<script>
+const teamSelect=document.getElementById('teamNumber');
+for(let n=1;n<=90;n++){const o=document.createElement('option');o.value=String(n);o.textContent=`الفريق ${n}`;teamSelect.appendChild(o);}
+function getConfig(){return{url:(document.getElementById('supabaseUrl').value||localStorage.getItem('trion_supabase_url')||'').trim().replace(/\/+$/,''),key:(document.getElementById('supabaseKey').value||localStorage.getItem('trion_supabase_key')||'').trim()};}
+function saveConfig(){const u=document.getElementById('supabaseUrl').value.trim().replace(/\/+$/,'');const k=document.getElementById('supabaseKey').value.trim();if(!u.startsWith('https://')||!k.startsWith('sb_publishable_')){document.getElementById('configStatus').textContent='تحقق من رابط المشروع والمفتاح العام Publishable.';return;}localStorage.setItem('trion_supabase_url',u);localStorage.setItem('trion_supabase_key',k);document.getElementById('configStatus').textContent='تم حفظ إعدادات الاتصال على هذا الجهاز.';}
+async function teamLogin(){const number=Number(teamSelect.value);const code=document.getElementById('teamCode').value.trim().toUpperCase();const status=document.getElementById('teamStatus');const button=document.getElementById('teamBtn');const{url,key}=getConfig();
+if(!Number.isInteger(number)||number<1||number>90){status.textContent='اختر رقم الفريق أولاً.';return;}
+const expected=number<=45?'TRION-A':'TRION-B';if(code!==expected){status.textContent=`رمز المجموعة غير صحيح لهذا الفريق. استخدم ${expected}.`;return;}
+if(!url||!key){status.textContent='إعدادات Supabase غير موجودة. أدخل رابط المشروع والمفتاح العام ثم احفظهما.';return;}
+button.disabled=true;button.textContent='جارٍ التحقق...';status.textContent='جارٍ التحقق من بيانات الفريق في الخادم...';
+try{const response=await fetch(`${url}/functions/v1/team-login`,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({team_number:number,access_code:code})});let result;try{result=await response.json();}catch{throw new Error('استجابة الخادم غير مفهومة.');}
+if(!response.ok||!result.success){status.textContent=result.message||`تعذر تسجيل الدخول (HTTP ${response.status}).`;return;}
+const teamName=result.team?.team_name||`الفريق ${number}`;status.textContent=`تم التحقق بنجاح.\nمرحباً بقائد ${teamName}.\nرقم الفريق: ${number}`;
+}catch(error){status.textContent=`تعذر الاتصال بالخادم: ${error.message||'تحقق من الإنترنت وإعدادات الاتصال.'}`;}finally{button.disabled=false;button.textContent='دخول الفريق';}}
+window.addEventListener('DOMContentLoaded',()=>{const u=localStorage.getItem('trion_supabase_url');const k=localStorage.getItem('trion_supabase_key');if(u)document.getElementById('supabaseUrl').value=u;if(k)document.getElementById('supabaseKey').value=k;if(u&&k)document.getElementById('configStatus').textContent='تم تحميل إعدادات الاتصال المحفوظة على هذا الجهاز.';});
+</script></body></html>
