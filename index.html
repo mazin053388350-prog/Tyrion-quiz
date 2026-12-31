@@ -1,55 +1,365 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TRION QUIZ | مسار العلوم</title>
 <style>
 :root{--navy:#171b3b;--purple:#6c55c8;--bg:#f4f5fb}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#20233f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#20233f}
 header{background:var(--navy);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{margin:0;font-size:25px}header small{color:#c8c6e8}.wrap{max-width:1050px;margin:28px auto;padding:0 16px}
+h1{margin:0;font-size:25px}
+header small{color:#c8c6e8}
+.wrap{max-width:1050px;margin:28px auto;padding:0 16px}
 .hero{background:linear-gradient(120deg,#252957,#6853bd);color:white;border-radius:22px;padding:30px;margin-bottom:20px}
-.hero h2{font-size:28px;margin:0 0 8px}.hero p{margin:0;color:#e2e0ff}
+.hero h2{font-size:28px;margin:0 0 8px}
+.hero p{margin:0;color:#e2e0ff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.card{background:white;border-radius:18px;padding:22px;box-shadow:0 5px 20px #20234a10}
-.card h3{margin-top:0}.muted{color:#777b98;font-size:14px}
-input,button,select{font:inherit;border-radius:10px;padding:12px;border:1px solid #d9daea;width:100%;margin:6px 0}
+.card{background:white;border-radius:18px;padding:22px;box-shadow:0 5px 20px #20234a10;margin-bottom:16px}
+.card h3{margin-top:0}
+.muted{color:#777b98;font-size:14px}
+input,button,select,textarea{font:inherit;border-radius:10px;padding:12px;border:1px solid #d9daea;width:100%;margin:6px 0}
+textarea{min-height:80px;resize:vertical}
 button{background:var(--purple);color:white;border:0;font-weight:bold;cursor:pointer}
-button.secondary{background:#eae8f8;color:#40377e}button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#eae8f8;color:#40377e}
+button:disabled{opacity:.5;cursor:not-allowed}
 .status{padding:12px;border-radius:10px;background:#f0effa;margin-top:10px;white-space:pre-wrap}
 footer{text-align:center;color:#8588a2;padding:30px}
-table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px;border-bottom:1px solid #eee}
-</style></head>
+table{width:100%;border-collapse:collapse}
+td,th{text-align:right;padding:10px;border-bottom:1px solid #eee}
+.hidden{display:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.hero h2{font-size:23px}}
+</style>
+</head>
 <body>
-<header><div><h1>TRION QUIZ</h1><small>منصة التحديات العلمية | مسار العلوم</small></div><strong>TRION • تريون</strong></header>
+<header>
+<div><h1>TRION QUIZ</h1><small>منصة التحديات العلمية | مسار العلوم</small></div>
+<strong>TRION • تريون</strong>
+</header>
 <main class="wrap">
-<section class="hero"><h2>التحدي يبدأ من هنا</h2><p>منصة المسابقات العلمية الجماعية لمعسكر تريون.</p></section>
+<section class="hero">
+<h2>التحدي يبدأ من هنا</h2>
+<p>منصة المسابقات العلمية الجماعية لمعسكر تريون.</p>
+</section>
 <div class="grid">
-<section class="card"><h3>دخول قائد الفريق</h3><p class="muted">اختر رقم فريقك، ثم أدخل رمز المجموعة.</p>
-<label for="teamNumber">رقم الفريق</label><select id="teamNumber"><option value="">اختر رقم الفريق</option></select>
-<label for="teamCode">رمز المجموعة</label><input id="teamCode" placeholder="TRION-A أو TRION-B" autocomplete="off">
-<button id="teamBtn" onclick="teamLogin()">دخول الفريق</button><div id="teamStatus" class="status">بانتظار بيانات الدخول.</div></section>
-<section class="card"><h3>شاشة العرض</h3><p class="muted">اعرض السؤال الحالي ولوحة ترتيب الفرق على الشاشة الرئيسية.</p><button class="secondary" onclick="document.getElementById('display').scrollIntoView({behavior:'smooth'})">فتح لوحة العرض</button></section>
-<section class="card"><h3>إعداد الاتصال</h3><p class="muted">أدخل رابط مشروع Supabase والمفتاح العام Publishable.</p>
-<input id="supabaseUrl" placeholder="Supabase Project URL"><input id="supabaseKey" placeholder="Publishable key (sb_publishable_...)">
-<button onclick="saveConfig()">حفظ إعدادات الاتصال على هذا الجهاز</button><div id="configStatus" class="status">لم يتم إعداد الاتصال.</div></section>
+<section class="card">
+<h3>دخول قائد الفريق</h3>
+<p class="muted">اختر رقم فريقك، ثم أدخل رمز المجموعة.</p>
+<label for="teamNumber">رقم الفريق</label>
+<select id="teamNumber"><option value="">اختر رقم الفريق</option></select>
+<label for="teamCode">رمز المجموعة</label>
+<input id="teamCode" placeholder="TRION-A أو TRION-B" autocomplete="off">
+<button id="teamBtn" onclick="teamLogin()">دخول الفريق</button>
+<div id="teamStatus" class="status">بانتظار بيانات الدخول.</div>
+</section>
+<section class="card">
+<h3>شاشة العرض</h3>
+<p class="muted">عرض المسابقة والترتيب سيُفعّل بعد إعداد صلاحيات العرض.</p>
+<button class="secondary" onclick="document.getElementById('display').scrollIntoView({behavior:'smooth'})">فتح لوحة العرض</button>
+</section>
+<section class="card">
+<h3>إعداد الاتصال</h3>
+<p class="muted">أدخل رابط مشروع Supabase والمفتاح العام Publishable.</p>
+<input id="supabaseUrl" placeholder="Supabase Project URL">
+<input id="supabaseKey" placeholder="Publishable key (sb_publishable_...)">
+<button onclick="saveConfig()">حفظ إعدادات الاتصال على هذا الجهاز</button>
+<div id="configStatus" class="status">لم يتم إعداد الاتصال.</div>
+</section>
 </div>
-<section class="card" id="display" style="margin-top:18px"><h3>لوحة العرض والترتيب</h3><p class="muted">تظهر بيانات المسابقة بعد استكمال ربط قاعدة البيانات ولوحة الإدارة.</p>
-<table><thead><tr><th>الترتيب</th><th>الفريق</th><th>النقاط</th></tr></thead><tbody><tr><td colspan="3" class="muted">لا توجد نتائج للعرض حالياً.</td></tr></tbody></table></section>
-</main><footer>© Masar Science — TRION QUIZ</footer>
+
+<section class="card" id="admin">
+<h3>لوحة إدارة TRION</h3>
+<p class="muted">الدخول بحساب مشرف موجود مسبقًا في Supabase Auth وله سجل في profiles بدور owner أو moderator.</p>
+<div id="adminLogin">
+<input id="adminEmail" type="email" placeholder="البريد الإلكتروني للمشرف" autocomplete="username">
+<input id="adminPassword" type="password" placeholder="كلمة مرور المشرف" autocomplete="current-password">
+<button onclick="adminLogin()">دخول المشرف</button>
+</div>
+<div id="adminPanel" class="hidden">
+<div class="status" id="adminWelcome">تم تسجيل دخول المشرف.</div>
+<button class="secondary" onclick="adminLogout()">تسجيل الخروج</button>
+<h3>إنشاء مسابقة</h3>
+<input id="contestTitle" placeholder="اسم المسابقة">
+<button onclick="createContest()">إنشاء المسابقة</button>
+<label for="contestSelect">المسابقة الحالية</label>
+<select id="contestSelect"><option value="">اختر مسابقة</option></select>
+<div class="row">
+<button class="secondary" onclick="setContestStatus('draft')">إيقاف / مسودة</button>
+<button onclick="setContestStatus('live')">بدء المسابقة</button>
+</div>
+<button class="secondary" onclick="setContestStatus('finished')">إنهاء المسابقة</button>
+<h3>إضافة سؤال</h3>
+<textarea id="questionText" placeholder="اكتب السؤال هنا"></textarea>
+<input id="option0" placeholder="الخيار الأول">
+<input id="option1" placeholder="الخيار الثاني">
+<input id="option2" placeholder="الخيار الثالث">
+<input id="option3" placeholder="الخيار الرابع">
+<div class="row">
+<div>
+<label for="correctOption">رقم الإجابة الصحيحة</label>
+<select id="correctOption">
+<option value="0">الخيار الأول</option>
+<option value="1">الخيار الثاني</option>
+<option value="2">الخيار الثالث</option>
+<option value="3">الخيار الرابع</option>
+</select>
+</div>
+<div>
+<label for="questionPoints">النقاط</label>
+<input id="questionPoints" type="number" min="1" value="10">
+</div>
+</div>
+<button onclick="addQuestion()">حفظ السؤال</button>
+<div id="adminStatus" class="status">سجّل دخولك بحساب مشرف للبدء.</div>
+<h3>أسئلة المسابقة</h3>
+<div id="questionList" class="muted">اختر مسابقة لعرض أسئلتها.</div>
+</div>
+</section>
+
+<section class="card" id="display">
+<h3>لوحة العرض والترتيب</h3>
+<p class="muted">عرض النتائج العامة يحتاج إعداد صلاحيات قراءة مخصصة وآمنة قبل إتاحته للمشاركين.</p>
+<table>
+<thead><tr><th>الترتيب</th><th>الفريق</th><th>النقاط</th></tr></thead>
+<tbody><tr><td colspan="3" class="muted">لا توجد نتائج للعرض حالياً.</td></tr></tbody>
+</table>
+</section>
+</main>
+<footer>©️ Masar Science — TRION QUIZ</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const teamSelect=document.getElementById('teamNumber');
-for(let n=1;n<=90;n++){const o=document.createElement('option');o.value=String(n);o.textContent=`الفريق ${n}`;teamSelect.appendChild(o);}
-function getConfig(){return{url:(document.getElementById('supabaseUrl').value||localStorage.getItem('trion_supabase_url')||'').trim().replace(/\/+$/,''),key:(document.getElementById('supabaseKey').value||localStorage.getItem('trion_supabase_key')||'').trim()};}
-function saveConfig(){const u=document.getElementById('supabaseUrl').value.trim().replace(/\/+$/,'');const k=document.getElementById('supabaseKey').value.trim();if(!u.startsWith('https://')||!k.startsWith('sb_publishable_')){document.getElementById('configStatus').textContent='تحقق من رابط المشروع والمفتاح العام Publishable.';return;}localStorage.setItem('trion_supabase_url',u);localStorage.setItem('trion_supabase_key',k);document.getElementById('configStatus').textContent='تم حفظ إعدادات الاتصال على هذا الجهاز.';}
-async function teamLogin(){const number=Number(teamSelect.value);const code=document.getElementById('teamCode').value.trim().toUpperCase();const status=document.getElementById('teamStatus');const button=document.getElementById('teamBtn');const{url,key}=getConfig();
-if(!Number.isInteger(number)||number<1||number>90){status.textContent='اختر رقم الفريق أولاً.';return;}
-const expected=number<=45?'TRION-A':'TRION-B';if(code!==expected){status.textContent=`رمز المجموعة غير صحيح لهذا الفريق. استخدم ${expected}.`;return;}
-if(!url||!key){status.textContent='إعدادات Supabase غير موجودة. أدخل رابط المشروع والمفتاح العام ثم احفظهما.';return;}
-button.disabled=true;button.textContent='جارٍ التحقق...';status.textContent='جارٍ التحقق من بيانات الفريق في الخادم...';
-try{const response=await fetch(`${url}/functions/v1/team-login`,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({team_number:number,access_code:code})});let result;try{result=await response.json();}catch{throw new Error('استجابة الخادم غير مفهومة.');}
-if(!response.ok||!result.success){status.textContent=result.message||`تعذر تسجيل الدخول (HTTP ${response.status}).`;return;}
-const teamName=result.team?.team_name||`الفريق ${number}`;status.textContent=`تم التحقق بنجاح.\nمرحباً بقائد ${teamName}.\nرقم الفريق: ${number}`;
-}catch(error){status.textContent=`تعذر الاتصال بالخادم: ${error.message||'تحقق من الإنترنت وإعدادات الاتصال.'}`;}finally{button.disabled=false;button.textContent='دخول الفريق';}}
-window.addEventListener('DOMContentLoaded',()=>{const u=localStorage.getItem('trion_supabase_url');const k=localStorage.getItem('trion_supabase_key');if(u)document.getElementById('supabaseUrl').value=u;if(k)document.getElementById('supabaseKey').value=k;if(u&&k)document.getElementById('configStatus').textContent='تم تحميل إعدادات الاتصال المحفوظة على هذا الجهاز.';});
-</script></body></html>
+for(let n=1;n<=90;n++){
+const o=document.createElement('option');
+o.value=String(n);
+o.textContent=`الفريق ${n}`;
+teamSelect.appendChild(o);
+}
+
+function getConfig(){
+return{
+url:(document.getElementById('supabaseUrl').value||localStorage.getItem('trion_supabase_url')||'').trim().replace(/\/+$/,''),
+key:(document.getElementById('supabaseKey').value||localStorage.getItem('trion_supabase_key')||'').trim()
+};
+}
+
+function saveConfig(){
+const u=document.getElementById('supabaseUrl').value.trim().replace(/\/+$/,'');
+const k=document.getElementById('supabaseKey').value.trim();
+if(!u.startsWith('https://')||!k.startsWith('sb_publishable_')){
+document.getElementById('configStatus').textContent='تحقق من رابط المشروع والمفتاح العام Publishable.';
+return;
+}
+localStorage.setItem('trion_supabase_url',u);
+localStorage.setItem('trion_supabase_key',k);
+document.getElementById('configStatus').textContent='تم حفظ إعدادات الاتصال على هذا الجهاز.';
+}
+
+async function teamLogin(){
+const number=Number(teamSelect.value);
+const code=document.getElementById('teamCode').value.trim().toUpperCase();
+const status=document.getElementById('teamStatus');
+const button=document.getElementById('teamBtn');
+const{url,key}=getConfig();
+
+if(!Number.isInteger(number)||number<1||number>90){
+status.textContent='اختر رقم الفريق أولاً.';
+return;
+}
+const expected=number<=45?'TRION-A':'TRION-B';
+if(code!==expected){
+status.textContent=`رمز المجموعة غير صحيح لهذا الفريق. استخدم ${expected}.`;
+return;
+}
+if(!url||!key){
+status.textContent='إعدادات Supabase غير موجودة. أدخل رابط المشروع والمفتاح العام ثم احفظهما.';
+return;
+}
+button.disabled=true;
+button.textContent='جارٍ التحقق...';
+status.textContent='جارٍ التحقق من بيانات الفريق في الخادم...';
+
+try{
+const response=await fetch(`${url}/functions/v1/team-login`,{
+method:'POST',
+headers:{'Content-Type':'application/json','apikey':key},
+body:JSON.stringify({team_number:number,access_code:code})
+});
+let result;
+try{result=await response.json();}
+catch{throw new Error('استجابة الخادم غير مفهومة.');}
+if(!response.ok||!result.success){
+status.textContent=result.message||`تعذر تسجيل الدخول (HTTP ${response.status}).`;
+return;
+}
+const teamName=result.team?.team_name||`الفريق ${number}`;
+status.textContent=`تم التحقق بنجاح.\nمرحباً بقائد ${teamName}.\nرقم الفريق: ${number}`;
+}catch(error){
+status.textContent=`تعذر الاتصال بالخادم: ${error.message||'تحقق من الإنترنت وإعدادات الاتصال.'}`;
+}finally{
+button.disabled=false;
+button.textContent='دخول الفريق';
+}
+}
+
+let sb=null,adminUser=null;
+
+function getSupabase(){
+const{url,key}=getConfig();
+if(!url||!key)throw new Error('احفظ إعدادات Supabase أولاً.');
+if(!window.supabase?.createClient)throw new Error('تعذر تحميل مكتبة Supabase. تحقق من الاتصال بالإنترنت.');
+if(!sb)sb=window.supabase.createClient(url,key);
+return sb;
+}
+
+async function adminLogin(){
+const status=document.getElementById('adminStatus');
+try{
+const client=getSupabase();
+const email=document.getElementById('adminEmail').value.trim();
+const password=document.getElementById('adminPassword').value;
+if(!email||!password)throw new Error('أدخل البريد وكلمة المرور.');
+const{data,error}=await client.auth.signInWithPassword({email,password});
+if(error)throw error;
+const{data:profile,error:profileError}=await client.from('profiles').select('display_name,role').eq('id',data.user.id).single();
+if(profileError)throw profileError;
+if(!['owner','moderator'].includes(profile.role)){
+await client.auth.signOut();
+throw new Error('هذا الحساب لا يملك صلاحية إدارة.');
+}
+adminUser=profile;
+document.getElementById('adminLogin').classList.add('hidden');
+document.getElementById('adminPanel').classList.remove('hidden');
+document.getElementById('adminWelcome').textContent=`مرحباً ${profile.display_name} — الصلاحية: ${profile.role}`;
+status.textContent='تم تسجيل دخول المشرف.';
+await loadContests();
+}catch(e){
+status.textContent='تعذر دخول المشرف: '+(e.message||e);
+}
+}
+
+async function adminLogout(){
+if(sb)await sb.auth.signOut();
+adminUser=null;
+document.getElementById('adminPanel').classList.add('hidden');
+document.getElementById('adminLogin').classList.remove('hidden');
+document.getElementById('adminStatus').textContent='تم تسجيل الخروج.';
+}
+
+async function loadContests(){
+const{data,error}=await sb.from('contests').select('id,title,status,current_question').order('created_at',{ascending:false});
+if(error)throw error;
+const s=document.getElementById('contestSelect');
+s.innerHTML='<option value="">اختر مسابقة</option>';
+for(const c of data){
+const o=document.createElement('option');
+o.value=c.id;
+o.textContent=`${c.title} — ${c.status}`;
+s.appendChild(o);
+}
+if(data.length){
+s.value=data[0].id;
+await loadQuestions();
+}
+}
+
+async function createContest(){
+const status=document.getElementById('adminStatus');
+try{
+const title=document.getElementById('contestTitle').value.trim();
+if(!title)throw new Error('اكتب اسم المسابقة.');
+const{error}=await sb.from('contests').insert({title,status:'draft'});
+if(error)throw error;
+document.getElementById('contestTitle').value='';
+await loadContests();
+status.textContent='تم إنشاء المسابقة.';
+}catch(e){
+status.textContent='تعذر إنشاء المسابقة: '+e.message;
+}
+}
+
+async function setContestStatus(value){
+const id=document.getElementById('contestSelect').value;
+const status=document.getElementById('adminStatus');
+try{
+if(!id)throw new Error('اختر مسابقة أولاً.');
+const{error}=await sb.from('contests').update({status:value}).eq('id',id);
+if(error)throw error;
+await loadContests();
+status.textContent='تم تحديث حالة المسابقة.';
+}catch(e){
+status.textContent='تعذر تحديث الحالة: '+e.message;
+}
+}
+
+async function addQuestion(){
+const status=document.getElementById('adminStatus');
+try{
+const contest_id=document.getElementById('contestSelect').value;
+const question_text=document.getElementById('questionText').value.trim();
+const options=[0,1,2,3].map(i=>document.getElementById('option'+i).value.trim());
+const correct_option=Number(document.getElementById('correctOption').value);
+const points=Number(document.getElementById('questionPoints').value);
+if(!contest_id)throw new Error('اختر مسابقة أولاً.');
+if(!question_text||options.some(x=>!x))throw new Error('أكمل السؤال والخيارات الأربعة.');
+if(!Number.isInteger(points)||points<1)throw new Error('أدخل نقاطاً صحيحة.');
+const{count,error:countError}=await sb.from('questions').select('*',{count:'exact',head:true}).eq('contest_id',contest_id);
+if(countError)throw countError;
+const{error}=await sb.from('questions').insert({
+contest_id,
+position:(count||0)+1,
+question_text,
+options,
+correct_option,
+points
+});
+if(error)throw error;
+document.getElementById('questionText').value='';
+[0,1,2,3].forEach(i=>document.getElementById('option'+i).value='');
+await loadQuestions();
+status.textContent='تم حفظ السؤال بنجاح.';
+}catch(e){
+status.textContent='تعذر حفظ السؤال: '+e.message;
+}
+}
+
+async function loadQuestions(){
+const id=document.getElementById('contestSelect').value;
+const box=document.getElementById('questionList');
+if(!id){
+box.textContent='اختر مسابقة لعرض أسئلتها.';
+return;
+}
+const{data,error}=await sb.from('questions').select('position,question_text,options,points').eq('contest_id',id).order('position');
+if(error){
+box.textContent='تعذر تحميل الأسئلة: '+error.message;
+return;
+}
+if(!data.length){
+box.textContent='لا توجد أسئلة لهذه المسابقة.';
+return;
+}
+box.innerHTML=data.map(q=>`<div class="status"><b>سؤال ${q.position} — ${q.points} نقاط</b><br>${escapeHtml(q.question_text)}<br>${(q.options||[]).map((v,i)=>`${i+1}) ${escapeHtml(v)}`).join('<br>')}</div>`).join('');
+}
+
+function escapeHtml(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+document.getElementById('contestSelect').addEventListener('change',()=>{
+if(sb)loadQuestions();
+});
+
+window.addEventListener('DOMContentLoaded',()=>{
+const u=localStorage.getItem('trion_supabase_url');
+const k=localStorage.getItem('trion_supabase_key');
+if(u)document.getElementById('supabaseUrl').value=u;
+if(k)document.getElementById('supabaseKey').value=k;
+if(u&&k)document.getElementById('configStatus').textContent='تم تحميل إعدادات الاتصال المحفوظة على هذا الجهاز.';
+});
+</script>
+</body>
+</html>
