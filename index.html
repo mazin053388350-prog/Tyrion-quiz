@@ -240,7 +240,7 @@ await loadContests();
 status.textContent='تعذر دخول المشرف: '+(e.message||e);
 }
 }
-
+window.adminLogin = adminLogin;
 async function adminLogout(){
 if(sb)await sb.auth.signOut();
 adminUser=null;
