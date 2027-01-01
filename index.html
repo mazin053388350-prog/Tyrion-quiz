@@ -105,10 +105,10 @@ const{error}=await sb.from('contests').update({status:value}).eq('id',id);if(err
 async function addQuestion(){const status=document.getElementById('adminWorkStatus');try{const contest_id=document.getElementById('contestSelect').value,question_text=document.getElementById('questionText').value.trim(),options=[0,1,2,3].map(i=>document.getElementById('option'+i).value.trim()),correct_option=Number(document.getElementById('correctOption').value),points=Number(document.getElementById('questionPoints').value);
 if(!contest_id)throw new Error('اختر مسابقة أولاً.');if(!question_text||options.some(x=>!x))throw new Error('أكمل السؤال والخيارات الأربعة.');if(!Number.isInteger(points)||points<1)throw new Error('أدخل نقاطاً صحيحة.');
 const{count,error:countError}=await sb.from('questions').select('*',{count:'exact',head:true}).eq('contest_id',contest_id);if(countError)throw countError;
-const{error}=await sb.from('questions').insert({contest_id,position:(count||0)+1,question_text,options,correct_option,points});if(error)throw error;
+const{error}=await sb.from('questions').insert({contest_id,question_order:(count||0)+1,question_text,options,correct_option,points});if(error)throw error;
 document.getElementById('questionText').value='';[0,1,2,3].forEach(i=>document.getElementById('option'+i).value='');await loadQuestions();status.textContent='تم حفظ السؤال بنجاح.';}catch(e){status.textContent='تعذر حفظ السؤال: '+e.message;}}
 async function loadQuestions(){const id=document.getElementById('contestSelect').value,box=document.getElementById('questionList');if(!id){box.textContent='اختر مسابقة لعرض أسئلتها.';return;}
-const{data,error}=await sb.from('questions').select('position,question_text,options,points').eq('contest_id',id).order('position');if(error){box.textContent='تعذر تحميل الأسئلة: '+error.message;return;}
+const{data,error}=await sb.from('questions').select('question_order,question_text,options,points').eq('contest_id',id).order('position');if(error){box.textContent='تعذر تحميل الأسئلة: '+error.message;return;}
 if(!data.length){box.textContent='لا توجد أسئلة لهذه المسابقة.';return;}box.innerHTML=data.map(q=>`<div class="status"><b>سؤال ${q.position} — ${q.points} نقاط</b><br>${escapeHtml(q.question_text)}<br>${(q.options||[]).map((v,i)=>`${i+1}) ${escapeHtml(v)}`).join('<br>')}</div>`).join('');}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 document.getElementById('contestSelect').addEventListener('change',()=>{if(sb)loadQuestions();});
