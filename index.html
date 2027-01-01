@@ -229,7 +229,7 @@ button.textContent='جارٍ تسجيل الدخول…';
 const{data,error}=await client.auth.signInWithPassword({email,password});
 if(error)throw error;
 if(!data.user)throw new Error('لم يتم العثور على حساب المستخدم.');
-const{data:profile,error:profileError}=await client.from('profiles').select('display_name,role').eq('id',data.user.id).single();
+const{data:profile,error:profileError}=await client.from('profiles').select('id,email,role).eq('id',data.user.id).single();
 if(profileError)throw new Error('تم التحقق من الحساب لكن تعذر قراءة صلاحية المشرف: '+profileError.message);
 if(!profile||!['owner','moderator'].includes(profile.role)){
 await client.auth.signOut();
